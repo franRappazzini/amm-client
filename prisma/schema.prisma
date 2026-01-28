@@ -1,0 +1,100 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// User model - stores user wallet info
+model User {
+  id        String     @id @default(cuid())
+  walletAddress String  @unique
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  
+  // Relations
+  trades    Trade[]
+  liquidityPositions LiquidityPosition[]
+}
+
+// LiquidityPool model - stores pool info matching Solana program structure
+model LiquidityPool {
+  id        String     @id @default(cuid())
+  poolIndex Int        @unique // Index from on-chain
+  
+  // Solana addresses
+  creator       String     // Creator wallet address
+  mintA         String     // Token A mint address
+  mintB         String     // Token B mint address
+  lpMint        String     @unique // LP token mint
+  
+  // Pool state (matching Solana program fields)
+  bump              Int      // PDA bump seed
+  protocolFeeBps    Int      @default(0) // Protocol fee in basis points
+  feeBps            Int      @default(25) // Pool fee in basis points (0.25%)
+  lpSupply          Float    @default(0) // Total LP token supply
+  amountMintA       Float    @default(0) // Reserve of token A
+  amountMintB       Float    @default(0) // Reserve of token B
+  accumulatedProtocolFeeA Float @default(0) // Accumulated protocol fees for token A
+  accumulatedProtocolFeeB Float @default(0) // Accumulated protocol fees for token B
+  
+  // Timestamps
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  
+  // Relations
+  trades         Trade[]
+  positions      LiquidityPosition[]
+}
+
+// LiquidityPosition model - stores user's LP positions
+model LiquidityPosition {
+  id        String     @id @default(cuid())
+  userId    String
+  poolId    String
+  lpTokenAmount Float  // Amount of LP tokens held
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  
+  // Relations
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  pool      LiquidityPool @relation(fields: [poolId], references: [id], onDelete: Cascade)
+  
+  @@unique([userId, poolId])
+  @@index([userId])
+  @@index([poolId])
+}
+
+// Trade model - stores swap history
+model Trade {
+  id        String     @id @default(cuid())
+  userId    String
+  poolId    String
+  
+  // Trade details
+  tokenInMint    String  // Token being swapped in
+  tokenOutMint   String  // Token being swapped out
+  tokenInAmount  Float   // Amount in
+  tokenOutAmount Float   // Amount out
+  
+  // Execution details
+  fee            Float   @default(0)
+  priceImpact    Float   @default(0)
+  slippage       Float   @default(0)
+  
+  // Transaction
+  transactionHash String @unique
+  createdAt       DateTime @default(now())
+  
+  // Relations
+  user   User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  pool   LiquidityPool @relation(fields: [poolId], references: [id], onDelete: Cascade)
+  
+  @@index([userId])
+  @@index([poolId])
+  @@index([createdAt])
+}
