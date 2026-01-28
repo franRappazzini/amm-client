@@ -28,8 +28,8 @@
 Go to your project → **Settings** → **Environment Variables** and add:
 
 ```bash
-# Database (automático si usas Vercel Postgres)
-DATABASE_URL=tu_connection_string_aqui
+# Database (automatic if using Vercel Postgres)
+DATABASE_URL=your_connection_string_here
 
 # Solana RPC
 NEXT_PUBLIC_SOLANA_RPC_URL=https://api.devnet.solana.com
@@ -38,29 +38,29 @@ NEXT_PUBLIC_SOLANA_NETWORK=devnet
 
 ## Deploy
 
-### Primera vez:
+### First time:
 
 ```bash
-# Instala Vercel CLI
+# Install Vercel CLI
 npm i -g vercel
 
 # Deploy
 vercel
 ```
 
-### Subsecuentes deploys:
+### Subsequent deploys:
 
 ```bash
 git add .
-git commit -m "tu mensaje"
+git commit -m "your message"
 git push
 ```
 
-Vercel detectará automáticamente los cambios y desplegará.
+Vercel will automatically detect changes and deploy.
 
-## Migraciones de Base de Datos
+## Database Migrations
 
-Después de configurar la base de datos en Vercel, ejecuta las migraciones:
+After configuring the database in Vercel, run migrations:
 
 ```bash
 # Option 1: From your local (connected to production DB)
@@ -70,83 +70,83 @@ DATABASE_URL="your_vercel_postgres_url" npx prisma db push
 # Runs automatically when Vercel builds
 ```
 
-## 📋 Checklist Pre-Deploy
+## 📋 Pre-Deploy Checklist
 
-- [ ] Variables de entorno configuradas en Vercel
-- [ ] Base de datos PostgreSQL creada
-- [ ] `DATABASE_URL` establecida
-- [ ] Migraciones ejecutadas (`prisma db push`)
-- [ ] Solana RPC URL configurada
-- [ ] Build local exitoso (`npm run build`)
+- [ ] Environment variables configured in Vercel
+- [ ] PostgreSQL database created
+- [ ] `DATABASE_URL` established
+- [ ] Migrations executed (`prisma db push`)
+- [ ] Solana RPC URL configured
+- [ ] Successful local build (`npm run build`)
 
-## Desarrollo Local
+## Local Development
 
-### Setup Inicial:
+### Initial Setup:
 
 ```bash
-# 1. Instalar dependencias
+# 1. Install dependencies
 pnpm install
 
-# 2. Configurar base de datos
-# Edita .env.local con tu DATABASE_URL
+# 2. Configure database
+# Edit .env.local with your DATABASE_URL
 
-# 3. Aplicar schema a la base de datos
+# 3. Apply schema to database
 pnpm prisma:push
 
-# 4. (Opcional) Abrir Prisma Studio para ver la DB
+# 4. (Optional) Open Prisma Studio to view DB
 pnpm prisma:studio
 
-# 5. Iniciar desarrollo
+# 5. Start development
 pnpm dev
 ```
 
-### Opciones de Base de Datos Local:
+### Local Database Options:
 
-**A) PostgreSQL Local (si lo tienes instalado):**
+**A) Local PostgreSQL (if you have it installed):**
 
 ```bash
-# macOS con Homebrew
+# macOS with Homebrew
 brew install postgresql@14
 brew services start postgresql@14
 
-# Crear base de datos
+# Create database
 createdb amm_db
 
-# En .env.local
-DATABASE_URL="postgresql://tu_usuario@localhost:5432/amm_db"
+# In .env.local
+DATABASE_URL="postgresql://your_user@localhost:5432/amm_db"
 ```
 
-**B) Docker (si tienes Docker):**
+**B) Docker (if you have Docker):**
 
 ```bash
 docker run --name postgres-amm -e POSTGRES_PASSWORD=password -e POSTGRES_DB=amm_db -p 5432:5432 -d postgres:14
 
-# En .env.local
+# In .env.local
 DATABASE_URL="postgresql://postgres:password@localhost:5432/amm_db"
 ```
 
-**C) Usar directamente Neon/Supabase (sin local):**
+**C) Use Neon/Supabase directly (without local):**
 
-- Crea una base de datos en Neon o Supabase
-- Usa esa URL también para desarrollo local
-- ⚠️ Cuidado: compartirás DB entre local y cualquier otro dev
+- Create a database in Neon or Supabase
+- Use that URL also for local development
+- ⚠️ Warning: you'll share DB between local and any other dev
 
-## 🔧 Comandos Útiles
+## 🔧 Useful Commands
 
 ```bash
-# Ver base de datos en browser
+# View database in browser
 pnpm prisma:studio
 
-# Aplicar cambios al schema
+# Apply schema changes
 pnpm prisma:push
 
-# Crear migración
+# Create migration
 pnpm prisma:migrate
 
-# Regenerar Prisma Client
+# Regenerate Prisma Client
 pnpm prisma:generate
 
-# Build de producción
+# Production build
 pnpm build
 ```
 
@@ -154,9 +154,9 @@ pnpm build
 
 ### Error: "Can't reach database server"
 
-- Verifica que la `DATABASE_URL` sea correcta
-- Si es local, verifica que PostgreSQL esté corriendo
-- Si es remota, verifica que acepte conexiones desde tu IP
+- Verify that `DATABASE_URL` is correct
+- If local, verify that PostgreSQL is running
+- If remote, verify it accepts connections from your IP
 
 ### Error: "Prisma Client not generated"
 
@@ -164,31 +164,31 @@ pnpm build
 pnpm prisma:generate
 ```
 
-### Error en Vercel build
+### Error in Vercel build
 
-- Verifica que `postinstall` script esté en package.json
-- Verifica que todas las variables de entorno estén configuradas
-- Revisa los logs de build en Vercel Dashboard
+- Verify that `postinstall` script is in package.json
+- Verify all environment variables are configured
+- Check build logs in Vercel Dashboard
 
-### Tabla no existe
+### Table doesn't exist
 
 ```bash
-# Aplicar schema
+# Apply schema
 pnpm prisma:push
 ```
 
-## 📦 Estructura de Deployment
+## 📦 Deployment Structure
 
 ```
-Desarrollo Local
-  ├── Base de datos local/remota
-  ├── Solana devnet (localhost:8899 o api.devnet.solana.com)
+Local Development
+  ├── Local/remote database
+  ├── Solana devnet (localhost:8899 or api.devnet.solana.com)
   └── Next.js dev server (localhost:3000)
 
-Producción Vercel
+Vercel Production
   ├── Vercel Postgres / Neon / Supabase
   ├── Solana devnet/mainnet
-  └── Next.js en Vercel Edge Network
+  └── Next.js on Vercel Edge Network
 ```
 
 ## 🎯 Next Step
