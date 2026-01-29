@@ -182,9 +182,9 @@ export async function validateMintForPool(
     console.log({ mintInfo });
 
     // Validate supply
-    if (mintInfo.supply.toString() === "0") {
-      throw new Error("Invalid mint supply: Token supply must be greater than 0");
-    }
+    // if (mintInfo.supply.toString() === "0") {
+    //   throw new Error("Invalid mint supply: Token supply must be greater than 0");
+    // }
 
     // Validate decimals
     if (mintInfo.decimals <= 0 || mintInfo.decimals > 12) {
