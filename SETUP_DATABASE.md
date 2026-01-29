@@ -181,145 +181,145 @@ Before starting development:
 
 **When everything is ✅, your app will be at http://localhost:3000** 🎉
 
-### ⚡ Opción 1: Vercel Postgres (RECOMENDADO - Más Fácil)
+### ⚡ Option 1: Vercel Postgres (RECOMMENDED - Easiest)
 
 ```bash
-# 1. Instala Vercel CLI
+# 1. Install Vercel CLI
 npm i -g vercel
 
-# 2. Conecta tu proyecto
+# 2. Connect your project
 vercel login
 vercel link
 
-# 3. En Vercel Dashboard:
-#    - Ve a tu proyecto → Storage → Create Database → Postgres
-#    - Esto crea automáticamente la base de datos
+# 3. In Vercel Dashboard:
+#    - Go to your project → Storage → Create Database → Postgres
+#    - This automatically creates the database
 
-# 4. Descarga las variables de entorno
+# 4. Download environment variables
 vercel env pull .env.local
 
-# 5. Aplica el schema a la base de datos
+# 5. Apply schema to database
 pnpm prisma:push
 
-# 6. Inicia el proyecto
+# 6. Start project
 pnpm dev
 ```
 
-✅ **Listo!** Tu app está corriendo en `http://localhost:3000` conectada a Vercel Postgres.
+✅ **Done!** Your app is running at `http://localhost:3000` connected to Vercel Postgres.
 
 ---
 
-### 🐳 Opción 2: PostgreSQL con Docker (Local)
+### 🐳 Option 2: PostgreSQL with Docker (Local)
 
 ```bash
-# 1. Inicia PostgreSQL en Docker
+# 1. Start PostgreSQL in Docker
 docker run --name amm-postgres \
   -e POSTGRES_PASSWORD=password \
   -e POSTGRES_DB=amm_db \
   -p 5432:5432 \
   -d postgres:14
 
-# 2. Edita .env.local
-# Cambia DATABASE_URL a:
+# 2. Edit .env.local
+# Change DATABASE_URL to:
 DATABASE_URL="postgresql://postgres:password@localhost:5432/amm_db"
 
-# 3. Aplica el schema
+# 3. Apply schema
 pnpm prisma:push
 
-# 4. Inicia el proyecto
+# 4. Start project
 pnpm dev
 ```
 
 ---
 
-### 💻 Opción 3: PostgreSQL Instalado (macOS)
+### 💻 Option 3: PostgreSQL Installed (macOS)
 
 ```bash
-# 1. Instala PostgreSQL
+# 1. Install PostgreSQL
 brew install postgresql@14
 brew services start postgresql@14
 
-# 2. Crea la base de datos
+# 2. Create database
 createdb amm_db
 
-# 3. Edita .env.local
-# Cambia DATABASE_URL a:
+# 3. Edit .env.local
+# Change DATABASE_URL to:
 DATABASE_URL="postgresql://$(whoami)@localhost:5432/amm_db"
 
-# 4. Aplica el schema
+# 4. Apply schema
 pnpm prisma:push
 
-# 5. Inicia el proyecto
+# 5. Start project
 pnpm dev
 ```
 
 ---
 
-### 🌐 Opción 4: Neon (Gratis, Sin Docker)
+### 🌐 Option 4: Neon (Free, No Docker)
 
 ```bash
-# 1. Crea cuenta en https://neon.tech
-# 2. Crea un proyecto nuevo
-# 3. Copia la connection string
+# 1. Create account at https://neon.tech
+# 2. Create a new project
+# 3. Copy connection string
 
-# 4. Edita .env.local
-# Pega tu connection string:
+# 4. Edit .env.local
+# Paste your connection string:
 DATABASE_URL="postgresql://user:password@ep-xxx.region.aws.neon.tech/dbname"
 
-# 5. Aplica el schema
+# 5. Apply schema
 pnpm prisma:push
 
-# 6. Inicia el proyecto
+# 6. Start project
 pnpm dev
 ```
 
 ---
 
-## 📋 Comandos Útiles
+## 📋 Useful Commands
 
 ```bash
-# Ver la base de datos en el browser
+# View database in browser
 pnpm prisma:studio
 
-# Aplicar cambios al schema
+# Apply schema changes
 pnpm prisma:push
 
-# Regenerar Prisma Client
+# Regenerate Prisma Client
 pnpm prisma:generate
 
-# Build de producción
+# Production build
 pnpm build
 ```
 
 ---
 
-## 🚀 Deploy a Vercel
+## 🚀 Deploy to Vercel
 
 ```bash
-# Primera vez
+# First time
 vercel
 
-# Deploys automáticos (conecta GitHub en Vercel Dashboard)
-git push  # Auto-deploya en cada push
+# Automatic deploys (connect GitHub in Vercel Dashboard)
+git push  # Auto-deploys on each push
 ```
 
 ---
 
-## ⚠️ Importante
+## ⚠️ Important
 
-- **NO** commitees `.env.local` (ya está en `.gitignore`)
-- La `DATABASE_URL` en `.env.local` es para desarrollo local
-- Vercel usará automáticamente `POSTGRES_PRISMA_URL` en producción
-- Si cambias el schema de Prisma, ejecuta `pnpm prisma:push`
+- **DO NOT** commit `.env.local` (already in `.gitignore`)
+- `DATABASE_URL` in `.env.local` is for local development
+- Vercel will automatically use `POSTGRES_PRISMA_URL` in production
+- If you change Prisma schema, run `pnpm prisma:push`
 
 ---
 
-## 🐛 Problemas Comunes
+## 🐛 Common Problems
 
 **"Can't reach database server"**
 
 ```bash
-# Verifica que DATABASE_URL esté configurada
+# Verify DATABASE_URL is configured
 cat .env.local | grep DATABASE_URL
 ```
 
@@ -337,23 +337,23 @@ pnpm prisma:generate
 
 ---
 
-## 📖 Más Información
+## 📖 More Information
 
-- Guía completa de Vercel: `VERCEL_SETUP.md`
-- Guía completa de deployment: `DEPLOYMENT_GUIDE.md`
-- Documentación de Prisma 7: https://pris.ly/d/prisma7
+- Complete Vercel guide: `VERCEL_SETUP.md`
+- Complete deployment guide: `DEPLOYMENT_GUIDE.md`
+- Prisma 7 documentation: https://pris.ly/d/prisma7
 - Vercel Postgres: https://vercel.com/docs/storage/vercel-postgres
 
 ---
 
 ## ✅ Checklist
 
-Antes de empezar a desarrollar:
+Before starting development:
 
-- [ ] Base de datos configurada (Vercel/Docker/Local/Neon)
-- [ ] Archivo `.env.local` con `DATABASE_URL` correcta
-- [ ] Schema aplicado (`pnpm prisma:push`)
-- [ ] Prisma Client generado (`pnpm prisma:generate`)
-- [ ] Servidor corriendo (`pnpm dev`)
+- [ ] Database configured (Vercel/Docker/Local/Neon)
+- [ ] `.env.local` file with correct `DATABASE_URL`
+- [ ] Schema applied (`pnpm prisma:push`)
+- [ ] Prisma Client generated (`pnpm prisma:generate`)
+- [ ] Server running (`pnpm dev`)
 
-**Cuando todo esté ✅, tu app estará en http://localhost:3000** 🎉
+**When everything is ✅, your app will be at http://localhost:3000** 🎉

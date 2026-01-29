@@ -1,3 +1,5 @@
+import * as anchor from "@coral-xyz/anchor";
+
 import {
   ASSOCIATED_TOKEN_PROGRAM_ID,
   GLOBAL_CONFIG_SEED,
@@ -8,7 +10,6 @@ import {
   TOKEN_PROGRAM_ID,
 } from "./config";
 import { Connection, PublicKey, SystemProgram } from "@solana/web3.js";
-import * as anchor from "@coral-xyz/anchor";
 
 import { getMint } from "@solana/spl-token";
 
@@ -178,9 +179,10 @@ export async function validateMintForPool(
 
   try {
     const mintInfo = await getMint(connection, mintAddress);
+    console.log({ mintInfo });
 
     // Validate supply
-    if (mintInfo.supply === BigInt(0)) {
+    if (mintInfo.supply.toString() === "0") {
       throw new Error("Invalid mint supply: Token supply must be greater than 0");
     }
 
